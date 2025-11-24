@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vertikon/mcp-hulk/internal/domain/entities"
+	"github.com/vertikon/mcp-wa-dispatch-consumer/internal/domain/entities"
 )
 
 // KnowledgeStore manages knowledge storage and retrieval for RAG

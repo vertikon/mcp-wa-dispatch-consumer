@@ -8,8 +8,8 @@ O MCP-HULK utiliza NATS JetStream para comunicação assíncrona entre component
 
 ## Convenções de Nomenclatura
 
-- **Formato:** `mcp-hulk.<componente>.<ação>.<recurso>`
-- **Exemplo:** `mcp-hulk.state.update.mcp`
+- **Formato:** `mcp-wa-dispatch-consumer.<componente>.<ação>.<recurso>`
+- **Exemplo:** `mcp-wa-dispatch-consumer.state.update.mcp`
 - **Wildcards:** `*` para qualquer palavra, `>` para qualquer sufixo
 
 ## Subjects por Componente
@@ -17,106 +17,106 @@ O MCP-HULK utiliza NATS JetStream para comunicação assíncrona entre component
 ### State Management (B3)
 
 #### Estado de MCPs
-- `mcp-hulk.state.mcp.create` - Criação de novo MCP
-- `mcp-hulk.state.mcp.update` - Atualização de MCP existente
-- `mcp-hulk.state.mcp.delete` - Exclusão de MCP
-- `mcp-hulk.state.mcp.snapshot` - Criação de snapshot de estado
+- `mcp-wa-dispatch-consumer.state.mcp.create` - Criação de novo MCP
+- `mcp-wa-dispatch-consumer.state.mcp.update` - Atualização de MCP existente
+- `mcp-wa-dispatch-consumer.state.mcp.delete` - Exclusão de MCP
+- `mcp-wa-dispatch-consumer.state.mcp.snapshot` - Criação de snapshot de estado
 
 #### Eventos de Estado
-- `mcp-hulk.state.events.>` - Todos os eventos de estado
-- `mcp-hulk.state.events.mcp` - Eventos relacionados a MCPs
-- `mcp-hulk.state.events.template` - Eventos relacionados a templates
-- `mcp-hulk.state.events.deployment` - Eventos relacionados a deployments
+- `mcp-wa-dispatch-consumer.state.events.>` - Todos os eventos de estado
+- `mcp-wa-dispatch-consumer.state.events.mcp` - Eventos relacionados a MCPs
+- `mcp-wa-dispatch-consumer.state.events.template` - Eventos relacionados a templates
+- `mcp-wa-dispatch-consumer.state.events.deployment` - Eventos relacionados a deployments
 
 #### Cache
-- `mcp-hulk.state.cache.invalidate` - Invalidação de cache
-- `mcp-hulk.state.cache.update` - Atualização de cache
+- `mcp-wa-dispatch-consumer.state.cache.invalidate` - Invalidação de cache
+- `mcp-wa-dispatch-consumer.state.cache.update` - Atualização de cache
 
 ### MCP Protocol (B2)
 
 #### Operações MCP
-- `mcp-hulk.mcp.generate` - Geração de projeto MCP
-- `mcp-hulk.mcp.validate` - Validação de projeto MCP
-- `mcp-hulk.mcp.deploy` - Deploy de projeto MCP
-- `mcp-hulk.mcp.status` - Status de operações MCP
+- `mcp-wa-dispatch-consumer.mcp.generate` - Geração de projeto MCP
+- `mcp-wa-dispatch-consumer.mcp.validate` - Validação de projeto MCP
+- `mcp-wa-dispatch-consumer.mcp.deploy` - Deploy de projeto MCP
+- `mcp-wa-dispatch-consumer.mcp.status` - Status de operações MCP
 
 #### Handlers
-- `mcp-hulk.mcp.handlers.>` - Todos os handlers MCP
-- `mcp-hulk.mcp.handlers.tools` - Handlers de tools
-- `mcp-hulk.mcp.handlers.resources` - Handlers de resources
+- `mcp-wa-dispatch-consumer.mcp.handlers.>` - Todos os handlers MCP
+- `mcp-wa-dispatch-consumer.mcp.handlers.tools` - Handlers de tools
+- `mcp-wa-dispatch-consumer.mcp.handlers.resources` - Handlers de resources
 
 ### AI Layer (B6)
 
 #### Operações de IA
-- `mcp-hulk.ai.chat` - Requisições de chat
-- `mcp-hulk.ai.rag` - Operações de RAG
-- `mcp-hulk.ai.memory` - Operações de memória
-- `mcp-hulk.ai.finetune` - Operações de fine-tuning
+- `mcp-wa-dispatch-consumer.ai.chat` - Requisições de chat
+- `mcp-wa-dispatch-consumer.ai.rag` - Operações de RAG
+- `mcp-wa-dispatch-consumer.ai.memory` - Operações de memória
+- `mcp-wa-dispatch-consumer.ai.finetune` - Operações de fine-tuning
 
 #### Modelos
-- `mcp-hulk.ai.models.>` - Operações com modelos
-- `mcp-hulk.ai.models.load` - Carregamento de modelo
-- `mcp-hulk.ai.models.unload` - Descarregamento de modelo
+- `mcp-wa-dispatch-consumer.ai.models.>` - Operações com modelos
+- `mcp-wa-dispatch-consumer.ai.models.load` - Carregamento de modelo
+- `mcp-wa-dispatch-consumer.ai.models.unload` - Descarregamento de modelo
 
 ### Infrastructure (B7)
 
 #### Mensageria
-- `mcp-hulk.infrastructure.messaging.>` - Mensagens de infraestrutura
-- `mcp-hulk.infrastructure.storage.>` - Operações de storage
-- `mcp-hulk.infrastructure.compute.>` - Operações de compute
+- `mcp-wa-dispatch-consumer.infrastructure.messaging.>` - Mensagens de infraestrutura
+- `mcp-wa-dispatch-consumer.infrastructure.storage.>` - Operações de storage
+- `mcp-wa-dispatch-consumer.infrastructure.compute.>` - Operações de compute
 
 ### Services Layer (B15)
 
 #### Orquestração
-- `mcp-hulk.services.orchestration.>` - Operações de orquestração
-- `mcp-hulk.services.workflows.>` - Workflows de serviços
+- `mcp-wa-dispatch-consumer.services.orchestration.>` - Operações de orquestração
+- `mcp-wa-dispatch-consumer.services.workflows.>` - Workflows de serviços
 
 ### Monitoring (B14)
 
 #### Métricas
-- `mcp-hulk.monitoring.metrics.>` - Publicação de métricas
-- `mcp-hulk.monitoring.alerts` - Alertas do sistema
+- `mcp-wa-dispatch-consumer.monitoring.metrics.>` - Publicação de métricas
+- `mcp-wa-dispatch-consumer.monitoring.alerts` - Alertas do sistema
 
 #### Health Checks
-- `mcp-hulk.monitoring.health.>` - Health checks de componentes
+- `mcp-wa-dispatch-consumer.monitoring.health.>` - Health checks de componentes
 
 ## Padrões de Uso
 
 ### Request/Response
 Para operações síncronas, use o padrão request/reply do NATS:
-- **Request:** `mcp-hulk.<componente>.<ação>`
+- **Request:** `mcp-wa-dispatch-consumer.<componente>.<ação>`
 - **Reply:** `_INBOX.<unique-id>`
 
 ### Pub/Sub
 Para eventos assíncronos:
-- **Publisher:** Publica em `mcp-hulk.<componente>.<evento>`
-- **Subscriber:** Subscreve em `mcp-hulk.<componente>.<evento>` ou `mcp-hulk.<componente>.>` para múltiplos eventos
+- **Publisher:** Publica em `mcp-wa-dispatch-consumer.<componente>.<evento>`
+- **Subscriber:** Subscreve em `mcp-wa-dispatch-consumer.<componente>.<evento>` ou `mcp-wa-dispatch-consumer.<componente>.>` para múltiplos eventos
 
 ### JetStream
 Para garantia de entrega e persistência:
 - **Stream:** `MCP_HULK_STREAM`
-- **Consumer:** `mcp-hulk-consumer-<componente>`
+- **Consumer:** `mcp-wa-dispatch-consumer-consumer-<componente>`
 
 ## Exemplos de Uso
 
 ### Publicar Evento de Criação de MCP
 ```go
-nc.Publish("mcp-hulk.state.mcp.create", data)
+nc.Publish("mcp-wa-dispatch-consumer.state.mcp.create", data)
 ```
 
 ### Subscrever a Todos os Eventos de Estado
 ```go
-nc.Subscribe("mcp-hulk.state.events.>", handler)
+nc.Subscribe("mcp-wa-dispatch-consumer.state.events.>", handler)
 ```
 
 ### Request/Response para Validação
 ```go
-msg, err := nc.Request("mcp-hulk.mcp.validate", data, timeout)
+msg, err := nc.Request("mcp-wa-dispatch-consumer.mcp.validate", data, timeout)
 ```
 
 ## Segurança
 
-- Todos os subjects são prefixados com `mcp-hulk.` para evitar conflitos
+- Todos os subjects são prefixados com `mcp-wa-dispatch-consumer.` para evitar conflitos
 - Use autenticação NATS para proteger os subjects
 - Considere usar JetStream para operações críticas que requerem garantia de entrega
 
